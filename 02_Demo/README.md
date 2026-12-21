@@ -35,7 +35,7 @@ Ví dụ đổi hợp đồng và độ phân giải:
 
 ## 3. Chạy dữ liệu mẫu
 
-Trong gói nộp, `data/sample_contracts.csv` gồm 12 hợp đồng tự tạo và tất cả đều nằm trong miền tham số của báo cáo. Các ca minh họa mức giá tài sản cao hơn hoặc thấp hơn giá thực hiện, kỳ hạn ngắn, thay đổi độ biến động và thay đổi quy mô tiền tệ. Ca `BOUNDARY_SIGMA` dùng `sigma=0.60`, đúng tại biên trên của khoảng độ biến động đã học. Khi làm việc trực tiếp tại dự án phát triển, tệp mẫu của bản này nằm ở `submission_report/demo_data/sample_contracts.csv`.
+`data/sample_contracts.csv` gồm 12 hợp đồng tự tạo và tất cả đều nằm trong miền tham số của báo cáo. Các ca minh họa mức giá tài sản cao hơn hoặc thấp hơn giá thực hiện, kỳ hạn ngắn, thay đổi độ biến động và thay đổi quy mô tiền tệ. Ca `BOUNDARY_SIGMA` dùng `sigma=0.60`, đúng tại biên trên của khoảng độ biến động đã học.
 
 ```powershell
 .\.venv\Scripts\python.exe scripts/demo_pricing.py --input data/sample_contracts.csv --output demo_output/sample
@@ -92,3 +92,15 @@ Thời gian chạy phụ thuộc máy. Khi đổi phiên bản thư viện hoặ
 ## 6. Kết quả dùng trong báo cáo ngắn
 
 `results/report_scope/` chứa hai bảng kết quả đúng phạm vi: 6.000 hợp đồng kiểm tra trong miền và sáu phương pháp trên nhóm 256 hợp đồng, cùng thống kê kiểm tra cận và sai phân. `results/full/` giữ nguyên hồ sơ thực nghiệm gốc, gồm cả các tệp phụ không dùng trong bản ngắn.
+
+## 7. Dựng lại hình kết quả
+
+Các biểu đồ hội tụ CRR/Monte Carlo, so sánh giá và sai số/thời gian được tạo khi chạy `scripts/run_experiment.py`. Kết quả nằm trong thư mục truyền cho `--output`, bên trong thư mục `figures/`.
+
+Hai hình dùng trong báo cáo ngắn được dựng từ các CSV đã lưu trong `results/full/`. Tại thư mục gốc của demo, chạy:
+
+```powershell
+.\.venv\Scripts\python.exe scripts/prepare_report2026_results.py --report-dir results/report_scope
+```
+
+Hình `res_accuracy_time` và `res_mlp_diagnostics` được ghi vào `results/report_scope/figures/` ở định dạng PDF và PNG. Lệnh cũng dựng lại ba bảng LaTeX trong `results/report_scope/tables/`. Không cần huấn luyện mô hình lại; script đọc dữ liệu thực nghiệm và các mô hình đã có.
