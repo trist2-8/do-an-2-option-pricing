@@ -11,11 +11,6 @@
       "sha256": "d7665b936c198b9cd3654a643eb44e081a4f31bdef33b2e1518df8822102ed7e"
     },
     {
-      "file": "01_Bao_cao_Do_an_2.pdf",
-      "bytes": 548293,
-      "sha256": "1fdd87140ef48198354bd68b6414e29ba160b083d431d6138c8f58490ac93d21"
-    },
-    {
       "file": "02_Demo/data/README.md",
       "bytes": 1056,
       "sha256": "0c1102974cdbc01a8ccd19559d600018eb98bb80a74f3fb5c515ff37a85c04e2"
@@ -266,124 +261,9 @@
       "sha256": "740f212d8bef4826555bb8d998361f07378c630be25375cb38ab054962abbdc3"
     },
     {
-      "file": "03_Nguon_LaTeX/build.ps1",
-      "bytes": 300,
-      "sha256": "1a48906cf81c47d2f4e58c72c7d2eca57feedc830c81b53861ee0b51027fc8cb"
-    },
-    {
-      "file": "03_Nguon_LaTeX/chapters/01_bai_toan.tex",
-      "bytes": 4907,
-      "sha256": "8874b0e71f3b8dd60bf50a3269c63a274c5cb9e7340dd1d2e31d6f8deb1efaca"
-    },
-    {
-      "file": "03_Nguon_LaTeX/chapters/02_co_so_toan.tex",
-      "bytes": 11482,
-      "sha256": "e8aa94a85f77c5f4f39e7b93ea230e4669a066886ca7a03d9742300813067c13"
-    },
-    {
-      "file": "03_Nguon_LaTeX/chapters/03_du_lieu_hoc_may.tex",
-      "bytes": 11593,
-      "sha256": "9f225d1a8853f2f3e8e6b57b98459fd9ea85343e1a38f25577ded4f4cf5e5405"
-    },
-    {
-      "file": "03_Nguon_LaTeX/chapters/04_cai_dat_kiem_thu.tex",
-      "bytes": 12254,
-      "sha256": "7328507c68d70e97c243066fb29daa851217539c3e5603cecdbc7a9ff30b8e06"
-    },
-    {
-      "file": "03_Nguon_LaTeX/chapters/05_ket_qua.tex",
-      "bytes": 11405,
-      "sha256": "dc9d814908b4b14a1c61709ab4ae1600c243fe595501d136be1ea1c20fbb9c43"
-    },
-    {
-      "file": "03_Nguon_LaTeX/chapters/06_ket_luan.tex",
-      "bytes": 2184,
-      "sha256": "d3e9336748f28c232f3eddf03a2e884c1e7a7df57b1c1ceab26857673da9bffc"
-    },
-    {
-      "file": "03_Nguon_LaTeX/chapters/07_huong_dan_chay.tex",
-      "bytes": 4310,
-      "sha256": "e1dd8002db54930a6af274df34fe1dc2acaf57f0ca7613d12190dc5d1e398619"
-    },
-    {
-      "file": "03_Nguon_LaTeX/figures/res_accuracy_time.pdf",
-      "bytes": 18902,
-      "sha256": "e2f5c1add711b89e070252bb0c3076dda85882bc672d79c5f60274172534f8a7"
-    },
-    {
-      "file": "03_Nguon_LaTeX/figures/res_accuracy_time.png",
-      "bytes": 31286,
-      "sha256": "11379ecd320ba4fbdc6b8b05f17cf2fa059aabc1fb4b40cc31eae13b09bda4b4"
-    },
-    {
-      "file": "03_Nguon_LaTeX/figures/res_mlp_diagnostics.pdf",
-      "bytes": 202566,
-      "sha256": "55a4cefdf012679571c52e4c950714dd70a05cba8b579efb4868b66846a4908e"
-    },
-    {
-      "file": "03_Nguon_LaTeX/figures/res_mlp_diagnostics.png",
-      "bytes": 104523,
-      "sha256": "cc94de787f3756816fd1afc1fbc31df55bfcd0380f4ab9430b3477fcf9781349"
-    },
-    {
-      "file": "03_Nguon_LaTeX/figures/tttk.png",
-      "bytes": 11389,
-      "sha256": "aa688a92c8b6d1087616ac04693405dd4c8d9e8abd532c63ea10768beaeda3fa"
-    },
-    {
-      "file": "03_Nguon_LaTeX/frontmatter.tex",
-      "bytes": 3143,
-      "sha256": "7fbadd63b17f8034e645b3230512f8d8005700160d38c7a45e049b0b6d0ccefb"
-    },
-    {
-      "file": "03_Nguon_LaTeX/main.tex",
-      "bytes": 2647,
-      "sha256": "4135ea3c66eaba51b958eb91d239a69362a930f926f5a7c29f11f003dd90c84c"
-    },
-    {
-      "file": "03_Nguon_LaTeX/README.md",
-      "bytes": 2629,
-      "sha256": "0c9627f224bd7c1126cdb6747d6148075f0defa3d6a6acad05a45ad207f56ec1"
-    },
-    {
-      "file": "03_Nguon_LaTeX/references.tex",
-      "bytes": 1438,
-      "sha256": "94752d5742c350fc7b0e5ca6ad76b939134e6eea1202fb65caa63e7a2b57fd2e"
-    },
-    {
-      "file": "03_Nguon_LaTeX/scope_statistics.json",
-      "bytes": 837,
-      "sha256": "9895dfb3cd97184123da3bc28cbb8519875828bd9bc3dbba561ab331f0533c82"
-    },
-    {
-      "file": "03_Nguon_LaTeX/tables/demo_example.tex",
-      "bytes": 403,
-      "sha256": "cd6cf0666c7b45c016b0b7d7b0857ce8fbd624a340974692b96aebbde22de578"
-    },
-    {
-      "file": "03_Nguon_LaTeX/tables/res_accuracy.tex",
-      "bytes": 208,
-      "sha256": "5c305ad578a4fead8da2ba9b0c49c27e5b256b25139bec45a7d233ccbc50c060"
-    },
-    {
-      "file": "03_Nguon_LaTeX/tables/res_bounds.tex",
-      "bytes": 240,
-      "sha256": "f00e3c844b44d3c2af70c376008f0f29d9183c1d4c96a0d96aa32daf3d9c7a74"
-    },
-    {
-      "file": "03_Nguon_LaTeX/tables/res_comparison.tex",
-      "bytes": 450,
-      "sha256": "9e872f884b6bbeb92c81942ea84ecdfa0c29187f188cc89c909f93a55ab43561"
-    },
-    {
-      "file": "03_Nguon_LaTeX/tables/res_sources.json",
-      "bytes": 1296,
-      "sha256": "c341bc9042676ddda1a3fbfa03d0a0a02c1662c50fdf43e86387fe2df04459ad"
-    },
-    {
       "file": "README.md",
-      "bytes": 1937,
-      "sha256": "df0c31803768efb6825df00090d12c0825427d33db15813fa8b020b30b7575b4"
+      "bytes": 1383,
+      "sha256": "791b1755eb0bacba77242d35fd584fc104cc40192b33dfd533d89e47a29b54e2"
     }
   ]
 }

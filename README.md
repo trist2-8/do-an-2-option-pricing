@@ -1,40 +1,31 @@
-# Đồ án 2: định giá quyền chọn mua châu Âu
+# Demo định giá quyền chọn mua châu Âu
 
-Báo cáo và mã nguồn cho đề tài xấp xỉ giá quyền chọn bằng học máy, so sánh với Black–Scholes, cây CRR và Monte Carlo. Báo cáo dùng dữ liệu mô phỏng theo GBM, lãi suất và độ biến động không đổi, không có cổ tức.
+Mã nguồn và sản phẩm chạy thử cho đồ án về xấp xỉ giá quyền chọn bằng học máy, đối chiếu với Black–Scholes, cây CRR và Monte Carlo. Dữ liệu mẫu và dữ liệu thực nghiệm đều là dữ liệu mô phỏng.
 
 ## Nội dung
 
-- 01_Bao_cao_Do_an_2.pdf: báo cáo hoàn chỉnh.
-- 02_Demo/: mã Python, bộ kiểm thử, dữ liệu mẫu, mô hình đã huấn luyện và kết quả thực nghiệm.
-- 03_Nguon_LaTeX/: mã nguồn dùng để biên dịch báo cáo.
-- MANIFEST_SHA256.json: mã SHA-256 của các tệp trong repo.
+- 02_Demo/scripts/: lệnh chạy demo, ví dụ giá và thí nghiệm.
+- 02_Demo/option_pricing/: thuật toán định giá và thành phần thực nghiệm.
+- 02_Demo/data/sample_contracts.csv: 12 hợp đồng mẫu.
+- 02_Demo/results/full/models/: hai mô hình đã huấn luyện để chạy demo.
+- 02_Demo/results/full/config.json: cấu hình và miền tham số của các mô hình.
+- 02_Demo/tests/: kiểm thử.
+- 02_Demo/README.md: hướng dẫn chi tiết.
 
 ## Chạy demo với Python đã cài thư viện
 
-Mở PowerShell trong 02_Demo. Chọn Python đã có các thư viện trong requirements-tested.txt:
+Mở PowerShell trong 02_Demo và chọn Python đã có các gói trong requirements-tested.txt:
 
 ~~~powershell
 $py = "python"
-& $py .\scripts\demo_pricing.py
-& $py .\scripts\demo_pricing.py --input .\data\sample_contracts.csv --output .\demo_output\sample
+& $py .scriptsdemo_pricing.py
+& $py .scriptsdemo_pricing.py --input .datasample_contracts.csv --output .demo_outputsample
 ~~~
 
-Demo nạp các mô hình có sẵn trong results/full/models/. Nó không huấn luyện lại và không cần tải thêm gói nếu Python bạn chọn đã cài dependencies. Muốn kiểm thử:
+Demo dùng các mô hình đã lưu; lệnh trên không huấn luyện lại. Muốn chạy kiểm thử:
 
 ~~~powershell
-& $py -m unittest discover -s .\tests -v
+& $py -m unittest discover -s .	ests -v
 ~~~
 
-Nếu máy chưa có thư viện, xem 02_Demo/README.md và 02_Demo/requirements-tested.txt để dựng môi trường riêng.
-
-## Biên dịch báo cáo
-
-Cần MiKTeX hoặc TeX Live với các gói LaTeX được liệt kê trong 03_Nguon_LaTeX/README.md. Tại thư mục đó, chạy:
-
-~~~powershell
-.\build.ps1
-~~~
-
-## Phạm vi
-
-Dữ liệu là dữ liệu mô phỏng; kết quả không đại diện cho giá quyền chọn thị trường. Black–Scholes được dùng làm giá chuẩn, MLP là mô hình học máy chính và HGB là mô hình đối chiếu. Cấu hình cùng các bảng kết quả được lưu tại 02_Demo/results/full/.
+Máy chưa có thư viện có thể cài theo 02_Demo/README.md và 02_Demo/requirements-tested.txt.
