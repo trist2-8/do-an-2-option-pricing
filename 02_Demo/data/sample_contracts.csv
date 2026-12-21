@@ -1,0 +1,13 @@
+﻿contract_id,S,K,T,r,sigma,q,case_note
+ATM_1Y,100,100,1,0.05,0.2,0,At the money in training domain
+OTM_1Y,80,100,1,0.05,0.2,0,Out of the money in training domain
+ITM_1Y,120,100,1,0.05,0.2,0,In the money in training domain
+ATM_1M,100,100,0.0833333333333333,0.05,0.2,0,Short maturity in training domain
+ATM_7D,100,100,0.0191780821917808,0.05,0.2,0,Seven days to expiry at lower maturity boundary
+HIGH_VOL,100,100,1,0.05,0.55,0,High volatility inside training domain
+LOW_VOL,100,100,1,0.05,0.1,0,Low volatility inside training domain
+ZERO_RATE,100,100,1,0,0.2,0,Zero interest rate in training domain
+LONG_T,100,100,2,0.05,0.2,0,Upper maturity boundary
+SCALE_SMALL,60,50,1,0.05,0.2,0,Same normalized inputs as ITM_1Y
+SCALE_LARGE,180,150,1,0.05,0.2,0,Same normalized inputs as ITM_1Y
+BOUNDARY_SIGMA,100,100,1,0.05,0.6,0,Upper volatility boundary inside training domain

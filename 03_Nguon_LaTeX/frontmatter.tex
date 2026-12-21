@@ -1,0 +1,50 @@
+\begin{titlepage}
+\centering
+\setlength{\fboxsep}{7pt}
+\setlength{\fboxrule}{0.65pt}
+\fbox{\fbox{%
+\begin{minipage}[c][0.91\textheight][c]{0.88\textwidth}
+\centering
+{\large\bfseries TRƯỜNG ĐẠI HỌC QUY NHƠN\par}
+\vspace{4pt}
+{\large\bfseries KHOA TOÁN VÀ THỐNG KÊ\par}
+\vspace{8pt}
+\rule{3.2cm}{0.45pt}\par
+\vspace{12pt}
+\includegraphics[width=3.2cm]{figures/tttk.png}\par
+\vfill
+{\LARGE\bfseries BÁO CÁO ĐỒ ÁN 2\par}
+\vspace{18pt}
+{\Large\bfseries XẤP XỈ GIÁ QUYỀN CHỌN MUA\par}
+{\Large\bfseries KIỂU CHÂU ÂU BẰNG HỌC MÁY\par}
+\vspace{8pt}
+{\large\bfseries VÀ SO SÁNH VỚI CÂY NHỊ THỨC CRR,\par}
+{\large\bfseries MÔ PHỎNG MONTE CARLO\par}
+\vfill
+{\normalsize HỌC PHẦN: ĐỒ ÁN 2\par}
+\vspace{5pt}
+{\normalsize LỚP: TOÁN ỨNG DỤNG K46\par}
+\vspace{5pt}
+{\normalsize GIẢNG VIÊN HƯỚNG DẪN: TS. CAO TẤN BÌNH\par}
+\vspace{18pt}
+{\normalsize SINH VIÊN THỰC HIỆN:\par}
+\vspace{5pt}
+{\normalsize Nguyễn Hữu Triết \quad MSSV: 4651140010\par}
+\vfill
+{\normalsize\itshape Quy Nhơn, năm 2026\par}
+\end{minipage}%
+}}
+\end{titlepage}
+\pagenumbering{roman}
+\chapter*{Tóm tắt}
+Đồ án xây dựng chương trình Python để xấp xỉ giá quyền chọn mua châu Âu trong một miền tham số cố định. Giá Black--Scholes được dùng làm giá chuẩn; mạng nơ-ron truyền thẳng nhiều lớp (MLP) là mô hình học máy chính. Cây nhị thức CRR, mô phỏng Monte Carlo và mô hình cây hồi quy HGB được dùng để đối chiếu.
+
+Chương trình sinh 40.000 hợp đồng mô phỏng và chia thành 28.000 mẫu huấn luyện, 6.000 mẫu lựa chọn mô hình, 6.000 mẫu kiểm tra. MLP học giá chuẩn hóa $C/K$ từ bốn đặc trưng $\log(S/K),T,r,\sigma$. Sau huấn luyện, giá dự đoán được khôi phục bằng cách nhân đầu ra với giá thực hiện $K$.
+
+Trên tập kiểm tra, MLP đạt sai lệch tuyệt đối trung bình $0{,}131282$ và căn sai số bình phương trung bình $0{,}199170$ đơn vị tiền, thấp hơn HGB trong cấu hình đã xét. Trên nhóm chung 256 hợp đồng, MLP tính nhanh hơn CRR 1.000 bước và Monte Carlo 100.000 mẫu trong cách cài đặt hiện tại, nhưng kém chính xác hơn CRR. Có 555 trong 6.000 dự đoán MLP thấp hơn cận dưới của giá quyền chọn. Vì vậy, kết quả về sai số trung bình cần được đọc cùng các phép kiểm tra tính hợp lý của từng giá dự đoán.
+
+Báo cáo trình bày cơ sở của công thức, cách biểu diễn dữ liệu, các bước cài đặt, kiểm thử và cách chạy sản phẩm. Phần tính giá, sinh dữ liệu và đánh giá được thể hiện qua mã nguồn của dự án; việc tối ưu mô hình học máy sử dụng scikit-learn. Kết luận giới hạn ở dữ liệu mô phỏng, miền tham số đã chọn và một lần huấn luyện đầy đủ.
+
+\noindent\textbf{Từ khóa:} quyền chọn mua châu Âu, Black--Scholes, CRR, Monte Carlo, MLP, Python.
+\clearpage
+{\small\setstretch{1.05}\tableofcontents}

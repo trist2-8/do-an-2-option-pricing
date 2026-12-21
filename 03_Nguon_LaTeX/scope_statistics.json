@@ -1,0 +1,42 @@
+{
+  "report_domain": {
+    "moneyness": [
+      0.6,
+      1.4
+    ],
+    "K": [
+      50.0,
+      150.0
+    ],
+    "T": [
+      0.019178082191780823,
+      2.0
+    ],
+    "r": [
+      0.0,
+      0.08
+    ],
+    "sigma": [
+      0.08,
+      0.6
+    ]
+  },
+  "in_domain_test_count": 6000,
+  "mean_bs_price": 18.11845872913771,
+  "mlp_training_iterations": 190,
+  "mlp_lower_bound": {
+    "count": 555,
+    "mean_shortfall_on_violations": 0.261451636222609,
+    "maximum_shortfall": 1.853810929660245,
+    "tolerance": 1e-08
+  },
+  "mlp_finite_difference_with_neighbors_in_domain": {
+    "n": 5844,
+    "excluded": 156,
+    "spot_relative_step": 0.01,
+    "negative_slope_count": 197,
+    "negative_convexity_count": 567,
+    "slope_tolerance": 1e-07,
+    "convexity_price_tolerance": 1e-07
+  }
+}

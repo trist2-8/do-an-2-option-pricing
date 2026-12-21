@@ -1,0 +1,41 @@
+{
+  "source_directory": "results/full",
+  "source_sha256": {
+    "evaluation.csv": "52dca225e3cde90728edb3356ae7349e053473580be64d85436fe1ae74888d84",
+    "comparison.csv": "316ffc4f7e2ac22cba9e58e5bc2192e3c4dd3fe022efb5d074954c49afe7dc50",
+    "training.csv": "3f3e31c1f0673946c196a4132678588b1ec2c529dccdaae6e769ba54308bf7f2",
+    "predictions_in_domain_test.csv": "cd6afb2c047b02b48282b8c08c921a0c9076f19c29919091f6d3a2179142aab4"
+  },
+  "scope_statistics_sha256": "9895dfb3cd97184123da3bc28cbb8519875828bd9bc3dbba561ab331f0533c82",
+  "test_n": 6000,
+  "benchmark_n": 256,
+  "benchmark_methods": [
+    "black_scholes",
+    "mlp",
+    "hist_gradient_boosting",
+    "crr_1000",
+    "mc_plain_100000",
+    "mc_antithetic_100000"
+  ],
+  "mean_bs_price": 18.11845872913771,
+  "mlp_error": {
+    "p95_absolute": 0.38214295967683765,
+    "maximum_absolute": 2.9769946772357194
+  },
+  "bounds": {
+    "mlp": {
+      "count": 555,
+      "rate": 0.0925,
+      "mean_when_violated": 0.261451636222609,
+      "maximum": 1.853810929660245,
+      "upper_count": 0
+    },
+    "hist_gradient_boosting": {
+      "count": 417,
+      "rate": 0.0695,
+      "mean_when_violated": 0.13807106001068647,
+      "maximum": 1.1066994725321635,
+      "upper_count": 0
+    }
+  }
+}

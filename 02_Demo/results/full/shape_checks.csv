@@ -1,0 +1,5 @@
+dataset,method,n,spot_relative_step,volatility_step,price_tolerance,negative_spot_slope_count,spot_slope_above_one_count,negative_convexity_count,negative_vega_count
+in_domain_test,hist_gradient_boosting,6000,0.01,0.001,1e-07,204,476,2958,308
+in_domain_test,mlp,6000,0.01,0.001,1e-07,203,128,689,205
+ood_sigma,hist_gradient_boosting,4000,0.01,0.001,1e-07,19,203,2077,0
+ood_sigma,mlp,4000,0.01,0.001,1e-07,4,0,490,189

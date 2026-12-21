@@ -1,0 +1,389 @@
+{
+  "files": [
+    {
+      "file": ".gitattributes",
+      "bytes": 49,
+      "sha256": "63c8600078f11ec728c245c73be1806e2194085a9be4b552a4b50bc06bac7b99"
+    },
+    {
+      "file": ".gitignore",
+      "bytes": 219,
+      "sha256": "d7665b936c198b9cd3654a643eb44e081a4f31bdef33b2e1518df8822102ed7e"
+    },
+    {
+      "file": "01_Bao_cao_Do_an_2.pdf",
+      "bytes": 548293,
+      "sha256": "1fdd87140ef48198354bd68b6414e29ba160b083d431d6138c8f58490ac93d21"
+    },
+    {
+      "file": "02_Demo/data/README.md",
+      "bytes": 1056,
+      "sha256": "0c1102974cdbc01a8ccd19559d600018eb98bb80a74f3fb5c515ff37a85c04e2"
+    },
+    {
+      "file": "02_Demo/data/sample_contracts.csv",
+      "bytes": 879,
+      "sha256": "7ee3575b9e49a8bd02dfe692de85b1c208c6118438b1df1cee180daf83050979"
+    },
+    {
+      "file": "02_Demo/option_pricing/__init__.py",
+      "bytes": 91,
+      "sha256": "e6dc8500eef4f98e6d5f996d263e8fc1b8df3b783eb43f4b37bb6bc2c8d1b506"
+    },
+    {
+      "file": "02_Demo/option_pricing/dataset.py",
+      "bytes": 4221,
+      "sha256": "a7edefdd9e003cdd8dff4d62763e7c74a7537b0f3b55e172cec7777bd5dfa71b"
+    },
+    {
+      "file": "02_Demo/option_pricing/experiment.py",
+      "bytes": 14310,
+      "sha256": "e2376ee5011d3000ca21149482c631bec70187a19985a749448252faa23f14fc"
+    },
+    {
+      "file": "02_Demo/option_pricing/metrics.py",
+      "bytes": 2247,
+      "sha256": "addbd628b897bb904a32f3332c08acde75ee0a4cc7cba5acc87b21e45ef80abf"
+    },
+    {
+      "file": "02_Demo/option_pricing/models.py",
+      "bytes": 2698,
+      "sha256": "b48c1525b34b4504d4c9fbb94031a9ab7cd6cecb65962d6336f2dcb79035098d"
+    },
+    {
+      "file": "02_Demo/option_pricing/pricing.py",
+      "bytes": 8469,
+      "sha256": "6503a9f09c95240935b485979a3ea2b973c0f54d29b50242c7e4af9e55b1473e"
+    },
+    {
+      "file": "02_Demo/option_pricing/reporting.py",
+      "bytes": 11921,
+      "sha256": "10a80663b92019c47a5be55d22ab04134de6b20e452c4630b584a99ebe810d01"
+    },
+    {
+      "file": "02_Demo/pyproject.toml",
+      "bytes": 477,
+      "sha256": "c7c075deb1e157ccb74b04e0c4d3e1cbd1ee65e5d6c24a86053438915c50cde3"
+    },
+    {
+      "file": "02_Demo/README.md",
+      "bytes": 8860,
+      "sha256": "257c0a0eadc955882c1c997f9953dfb2e17805cd812963bb2b6cd2d0ed59a1df"
+    },
+    {
+      "file": "02_Demo/requirements-tested.txt",
+      "bytes": 122,
+      "sha256": "37fd043597391dec80ecb061ec0b7012d6d346e81b910d81636b74674fd04be2"
+    },
+    {
+      "file": "02_Demo/requirements.txt",
+      "bytes": 101,
+      "sha256": "f413595ed41e2caadf6b1fb83ea34fe39f99e677930995d8f7b2f6bbe3fcf5d7"
+    },
+    {
+      "file": "02_Demo/results/full/BAO_CAO_CHAY_THU.md",
+      "bytes": 7441,
+      "sha256": "26c0082151d2bb46f02c059a9b75d9bd0606ee0fff11ef40e1c2a887c7192028"
+    },
+    {
+      "file": "02_Demo/results/full/comparison.csv",
+      "bytes": 2000,
+      "sha256": "316ffc4f7e2ac22cba9e58e5bc2192e3c4dd3fe022efb5d074954c49afe7dc50"
+    },
+    {
+      "file": "02_Demo/results/full/config.json",
+      "bytes": 1924,
+      "sha256": "dbbb92c094f1345e9c89c732b5c080ea049cc1d3a2e06a48764600aa4589577c"
+    },
+    {
+      "file": "02_Demo/results/full/convergence_crr.csv",
+      "bytes": 1362,
+      "sha256": "d4173fdba3d9faeac07a3e12006fe17fa5958a89f92d6c321c85e2992b8694b3"
+    },
+    {
+      "file": "02_Demo/results/full/convergence_mc.csv",
+      "bytes": 1903,
+      "sha256": "2a7bd15284033dfb7f772ce5cdb29e830c0e026ff6b8772cfbba36acb2fb8044"
+    },
+    {
+      "file": "02_Demo/results/full/dataset_in_domain.csv",
+      "bytes": 5258064,
+      "sha256": "3d8045116e6f751a1154eef2474f1b176eaeb5e6df1d3c5476a919a81268a306"
+    },
+    {
+      "file": "02_Demo/results/full/dataset_ood.csv",
+      "bytes": 473367,
+      "sha256": "e7cf09f96fdc50c1bd346f7a29c402898aa7eb5b03044dcc3c9ae27a082bc21a"
+    },
+    {
+      "file": "02_Demo/results/full/evaluation.csv",
+      "bytes": 985,
+      "sha256": "52dca225e3cde90728edb3356ae7349e053473580be64d85436fe1ae74888d84"
+    },
+    {
+      "file": "02_Demo/results/full/figures/accuracy_runtime.pdf",
+      "bytes": 19822,
+      "sha256": "d38568e2da9b7fbe9b8f54fba5c40a9b0acaf3d8cf7c4ffa43069ad5b15e7409"
+    },
+    {
+      "file": "02_Demo/results/full/figures/accuracy_runtime.png",
+      "bytes": 59109,
+      "sha256": "d93538eb9f7c8cdead1e2151d8c7c7debfa4560661113e3a47dc406e146013ce"
+    },
+    {
+      "file": "02_Demo/results/full/figures/convergence.pdf",
+      "bytes": 20617,
+      "sha256": "1791ff136675bbf90f687d56072650c00c0ccf1edc87ab0eef24fbb566121c0c"
+    },
+    {
+      "file": "02_Demo/results/full/figures/convergence.png",
+      "bytes": 113992,
+      "sha256": "bc4645f2df782e99ea46e50dfeab99e7d29b8073e8b13e422b616f0dc72c40f4"
+    },
+    {
+      "file": "02_Demo/results/full/figures/price_comparison.pdf",
+      "bytes": 26229,
+      "sha256": "ad4a37335a32211147633b149837bf04e1505d1f86b3cebf06892e4c1aa43737"
+    },
+    {
+      "file": "02_Demo/results/full/figures/price_comparison.png",
+      "bytes": 67613,
+      "sha256": "2694392e6fabd31f371c7878ed84f1c84808c899ec9c1cee91cbab5278db171f"
+    },
+    {
+      "file": "02_Demo/results/full/mc_confidence_intervals.csv",
+      "bytes": 139217,
+      "sha256": "3faecb61cd019c5abf1c2c1b72a63533821eb1db19f419a2c9df59b96f304c3d"
+    },
+    {
+      "file": "02_Demo/results/full/model_parameters.json",
+      "bytes": 2432,
+      "sha256": "25caf6ca69eab4df8d3165bdf0656186730b6e326428155332a759c6224f4cf4"
+    },
+    {
+      "file": "02_Demo/results/full/models/hist_gradient_boosting.joblib",
+      "bytes": 1819288,
+      "sha256": "7a752e0835416837f4adca99cdccf80e1ec3259dd81a9ec94e9f3febc6ae1a93"
+    },
+    {
+      "file": "02_Demo/results/full/models/mlp.joblib",
+      "bytes": 122497,
+      "sha256": "f43fd54998d1bc047ca8f6be071036f8184db6d82f0022af8a379a7f10484225"
+    },
+    {
+      "file": "02_Demo/results/full/predictions_comparison.csv",
+      "bytes": 76047,
+      "sha256": "1b45ec9c4e2a8b8d78eaa22801357d230b8fa163a4363998f9a81d529a3b0f8c"
+    },
+    {
+      "file": "02_Demo/results/full/predictions_in_domain_test.csv",
+      "bytes": 1002850,
+      "sha256": "cd6afb2c047b02b48282b8c08c921a0c9076f19c29919091f6d3a2179142aab4"
+    },
+    {
+      "file": "02_Demo/results/full/predictions_ood_sigma.csv",
+      "bytes": 620748,
+      "sha256": "676d7d72d692cf443e9c9b442fec103b35fe67bf3f8f8386dc7c74a1a8c0315a"
+    },
+    {
+      "file": "02_Demo/results/full/regional_errors.csv",
+      "bytes": 4531,
+      "sha256": "57c1df7de459128d8a38b0ea97f470493f566d8ad9776abdbb53ebd478bc7acd"
+    },
+    {
+      "file": "02_Demo/results/full/requirements-tested.txt",
+      "bytes": 122,
+      "sha256": "37fd043597391dec80ecb061ec0b7012d6d346e81b910d81636b74674fd04be2"
+    },
+    {
+      "file": "02_Demo/results/full/shape_checks.csv",
+      "bytes": 422,
+      "sha256": "d5842f53dfaa65b867efc80f1945a93f29d41be4cf0272906642ab64db24bd7b"
+    },
+    {
+      "file": "02_Demo/results/full/timings.csv",
+      "bytes": 1046,
+      "sha256": "75f18549b6ae5872fe7ad8bd4462dfc1c8964eab907290c90226b89dc6df2358"
+    },
+    {
+      "file": "02_Demo/results/full/training.csv",
+      "bytes": 204,
+      "sha256": "3f3e31c1f0673946c196a4132678588b1ec2c529dccdaae6e769ba54308bf7f2"
+    },
+    {
+      "file": "02_Demo/results/report_scope/comparison.csv",
+      "bytes": 1300,
+      "sha256": "11a639dfee97763b38b442146af17bdece113bf56eaa861af6edac56a60d1508"
+    },
+    {
+      "file": "02_Demo/results/report_scope/evaluation.csv",
+      "bytes": 571,
+      "sha256": "9c191f5d8a0fba5d99c93fe540de47408111ab0a96c135f81fa147eaa5670066"
+    },
+    {
+      "file": "02_Demo/results/report_scope/scope_statistics.json",
+      "bytes": 837,
+      "sha256": "9895dfb3cd97184123da3bc28cbb8519875828bd9bc3dbba561ab331f0533c82"
+    },
+    {
+      "file": "02_Demo/scripts/demo_pricing.py",
+      "bytes": 10736,
+      "sha256": "86fa240c77c0b82dff1828a81327ab7ba83c8e3e5848484687d435b954b1af82"
+    },
+    {
+      "file": "02_Demo/scripts/prepare_report2026_results.py",
+      "bytes": 6626,
+      "sha256": "938dec317e904d863c3ff7dc5cd141c9c4ce71fdbcd6134784a42f3552d84b98"
+    },
+    {
+      "file": "02_Demo/scripts/price_example.py",
+      "bytes": 1068,
+      "sha256": "58134f9ffa465488b78fb5d56619a75f2367aa86befcfb46f4c0224d5f02e437"
+    },
+    {
+      "file": "02_Demo/scripts/run_experiment.py",
+      "bytes": 921,
+      "sha256": "f8be4b409e421853bb4068b3c6aad5dd33bbaf57003adaf49d3767e5570c07d6"
+    },
+    {
+      "file": "02_Demo/tests/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "02_Demo/tests/test_learning.py",
+      "bytes": 3808,
+      "sha256": "833dbfc7e7b2a8226d27d99747f45b2946dfbf4592aff941636dd319ab5c79b6"
+    },
+    {
+      "file": "02_Demo/tests/test_metrics.py",
+      "bytes": 1671,
+      "sha256": "6aec8cb52d98b5ff4d109e3b0cf67a53cbe43e08367d731f59b62e10091c11c0"
+    },
+    {
+      "file": "02_Demo/tests/test_pricing.py",
+      "bytes": 6478,
+      "sha256": "740f212d8bef4826555bb8d998361f07378c630be25375cb38ab054962abbdc3"
+    },
+    {
+      "file": "03_Nguon_LaTeX/build.ps1",
+      "bytes": 300,
+      "sha256": "1a48906cf81c47d2f4e58c72c7d2eca57feedc830c81b53861ee0b51027fc8cb"
+    },
+    {
+      "file": "03_Nguon_LaTeX/chapters/01_bai_toan.tex",
+      "bytes": 4907,
+      "sha256": "8874b0e71f3b8dd60bf50a3269c63a274c5cb9e7340dd1d2e31d6f8deb1efaca"
+    },
+    {
+      "file": "03_Nguon_LaTeX/chapters/02_co_so_toan.tex",
+      "bytes": 11482,
+      "sha256": "e8aa94a85f77c5f4f39e7b93ea230e4669a066886ca7a03d9742300813067c13"
+    },
+    {
+      "file": "03_Nguon_LaTeX/chapters/03_du_lieu_hoc_may.tex",
+      "bytes": 11593,
+      "sha256": "9f225d1a8853f2f3e8e6b57b98459fd9ea85343e1a38f25577ded4f4cf5e5405"
+    },
+    {
+      "file": "03_Nguon_LaTeX/chapters/04_cai_dat_kiem_thu.tex",
+      "bytes": 12254,
+      "sha256": "7328507c68d70e97c243066fb29daa851217539c3e5603cecdbc7a9ff30b8e06"
+    },
+    {
+      "file": "03_Nguon_LaTeX/chapters/05_ket_qua.tex",
+      "bytes": 11405,
+      "sha256": "dc9d814908b4b14a1c61709ab4ae1600c243fe595501d136be1ea1c20fbb9c43"
+    },
+    {
+      "file": "03_Nguon_LaTeX/chapters/06_ket_luan.tex",
+      "bytes": 2184,
+      "sha256": "d3e9336748f28c232f3eddf03a2e884c1e7a7df57b1c1ceab26857673da9bffc"
+    },
+    {
+      "file": "03_Nguon_LaTeX/chapters/07_huong_dan_chay.tex",
+      "bytes": 4310,
+      "sha256": "e1dd8002db54930a6af274df34fe1dc2acaf57f0ca7613d12190dc5d1e398619"
+    },
+    {
+      "file": "03_Nguon_LaTeX/figures/res_accuracy_time.pdf",
+      "bytes": 18902,
+      "sha256": "e2f5c1add711b89e070252bb0c3076dda85882bc672d79c5f60274172534f8a7"
+    },
+    {
+      "file": "03_Nguon_LaTeX/figures/res_accuracy_time.png",
+      "bytes": 31286,
+      "sha256": "11379ecd320ba4fbdc6b8b05f17cf2fa059aabc1fb4b40cc31eae13b09bda4b4"
+    },
+    {
+      "file": "03_Nguon_LaTeX/figures/res_mlp_diagnostics.pdf",
+      "bytes": 202566,
+      "sha256": "55a4cefdf012679571c52e4c950714dd70a05cba8b579efb4868b66846a4908e"
+    },
+    {
+      "file": "03_Nguon_LaTeX/figures/res_mlp_diagnostics.png",
+      "bytes": 104523,
+      "sha256": "cc94de787f3756816fd1afc1fbc31df55bfcd0380f4ab9430b3477fcf9781349"
+    },
+    {
+      "file": "03_Nguon_LaTeX/figures/tttk.png",
+      "bytes": 11389,
+      "sha256": "aa688a92c8b6d1087616ac04693405dd4c8d9e8abd532c63ea10768beaeda3fa"
+    },
+    {
+      "file": "03_Nguon_LaTeX/frontmatter.tex",
+      "bytes": 3143,
+      "sha256": "7fbadd63b17f8034e645b3230512f8d8005700160d38c7a45e049b0b6d0ccefb"
+    },
+    {
+      "file": "03_Nguon_LaTeX/main.tex",
+      "bytes": 2647,
+      "sha256": "4135ea3c66eaba51b958eb91d239a69362a930f926f5a7c29f11f003dd90c84c"
+    },
+    {
+      "file": "03_Nguon_LaTeX/README.md",
+      "bytes": 2629,
+      "sha256": "0c9627f224bd7c1126cdb6747d6148075f0defa3d6a6acad05a45ad207f56ec1"
+    },
+    {
+      "file": "03_Nguon_LaTeX/references.tex",
+      "bytes": 1438,
+      "sha256": "94752d5742c350fc7b0e5ca6ad76b939134e6eea1202fb65caa63e7a2b57fd2e"
+    },
+    {
+      "file": "03_Nguon_LaTeX/scope_statistics.json",
+      "bytes": 837,
+      "sha256": "9895dfb3cd97184123da3bc28cbb8519875828bd9bc3dbba561ab331f0533c82"
+    },
+    {
+      "file": "03_Nguon_LaTeX/tables/demo_example.tex",
+      "bytes": 403,
+      "sha256": "cd6cf0666c7b45c016b0b7d7b0857ce8fbd624a340974692b96aebbde22de578"
+    },
+    {
+      "file": "03_Nguon_LaTeX/tables/res_accuracy.tex",
+      "bytes": 208,
+      "sha256": "5c305ad578a4fead8da2ba9b0c49c27e5b256b25139bec45a7d233ccbc50c060"
+    },
+    {
+      "file": "03_Nguon_LaTeX/tables/res_bounds.tex",
+      "bytes": 240,
+      "sha256": "f00e3c844b44d3c2af70c376008f0f29d9183c1d4c96a0d96aa32daf3d9c7a74"
+    },
+    {
+      "file": "03_Nguon_LaTeX/tables/res_comparison.tex",
+      "bytes": 450,
+      "sha256": "9e872f884b6bbeb92c81942ea84ecdfa0c29187f188cc89c909f93a55ab43561"
+    },
+    {
+      "file": "03_Nguon_LaTeX/tables/res_sources.json",
+      "bytes": 1296,
+      "sha256": "c341bc9042676ddda1a3fbfa03d0a0a02c1662c50fdf43e86387fe2df04459ad"
+    },
+    {
+      "file": "README.md",
+      "bytes": 1937,
+      "sha256": "df0c31803768efb6825df00090d12c0825427d33db15813fa8b020b30b7575b4"
+    }
+  ]
+}

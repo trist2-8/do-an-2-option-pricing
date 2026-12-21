@@ -1,0 +1,97 @@
+{
+  "seed": 42,
+  "quick": false,
+  "n_total_in_domain": 40000,
+  "split_fractions": [
+    0.7,
+    0.15,
+    0.15
+  ],
+  "n_ood": 4000,
+  "n_benchmark": 256,
+  "crr_steps": [
+    200,
+    1000
+  ],
+  "mc_paths": [
+    10000,
+    100000
+  ],
+  "timing_repeats": 3,
+  "thread_limit": 1,
+  "domains": {
+    "train": {
+      "moneyness": [
+        0.6,
+        1.4
+      ],
+      "K": [
+        50.0,
+        150.0
+      ],
+      "T": [
+        0.019178082191780823,
+        2.0
+      ],
+      "r": [
+        0.0,
+        0.08
+      ],
+      "sigma": [
+        0.08,
+        0.6
+      ]
+    },
+    "ood": {
+      "moneyness": [
+        0.6,
+        1.4
+      ],
+      "K": [
+        50.0,
+        150.0
+      ],
+      "T": [
+        0.019178082191780823,
+        2.0
+      ],
+      "r": [
+        0.0,
+        0.08
+      ],
+      "sigma": [
+        0.6,
+        0.9
+      ]
+    }
+  },
+  "feature_order": [
+    "log_moneyness",
+    "T",
+    "r",
+    "sigma"
+  ],
+  "normalized_target": "C/K",
+  "price_bound_tolerance": 1e-08,
+  "q": 0.0,
+  "reference": "Black-Scholes analytical price",
+  "sampling_design": "Latin hypercube followed by fixed random split; not independent IID draws",
+  "ood_axis": "sigma in [0.60, 0.90]; other input ranges unchanged",
+  "selection_rule": "minimum validation RMSE in price units",
+  "created_utc": "2026-11-26T01:59:10.005794+00:00",
+  "selected_model": "mlp",
+  "python": "3.13.9",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "processor": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+  "packages": {
+    "numpy": "2.4.4",
+    "scipy": "1.17.1",
+    "pandas": "2.3.3",
+    "scikit-learn": "1.7.2",
+    "matplotlib": "3.10.6",
+    "joblib": "1.5.2",
+    "threadpoolctl": "3.5.0"
+  },
+  "dataset_generation_seconds": 0.03293189999999413,
+  "total_wall_seconds_before_report": 42.164715
+}

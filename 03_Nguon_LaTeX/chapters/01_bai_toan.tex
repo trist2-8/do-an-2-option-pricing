@@ -1,0 +1,39 @@
+\chapter{Bài toán và phần triển khai của đồ án}
+\section{Giá quyền chọn cần tính là gì?}
+Một quyền chọn mua cho người nắm giữ quyền mua tài sản với giá $K$ đã thỏa thuận. Với quyền chọn kiểu châu Âu, quyền này chỉ được thực hiện tại ngày đáo hạn. Nếu tài sản khi đó có giá $S_T$, khoản nhận được là
+\[
+H(S_T)=\max(S_T-K,0).
+\]
+Ví dụ, khi $K=100$ và $S_T=120$, khoản nhận được là 20. Khi $S_T=90$, người giữ quyền không mua với giá 100 nên khoản nhận được bằng 0. Đại lượng này chưa trừ khoản tiền đã trả để mua quyền chọn.
+
+Giá quyền chọn $C$ là số tiền phải trả ở hiện tại để có quyền trên. Bài toán của đồ án là nhận đầu vào $(S,K,T,r,\sigma)$ và trả về $C$, trong đó $S$ là giá tài sản hiện tại; $T$ là số năm còn lại; $r$ là lãi suất ghép liên tục; $\sigma$ là độ biến động hằng năm. Các đại lượng $S,K,C$ có cùng đơn vị tiền. Đầu vào $r=0{,}05$, $\sigma=0{,}20$ lần lượt biểu thị 5\%/năm và 20\%/năm.
+
+\section{Mục tiêu và giới hạn khảo sát}
+Đồ án xét mô hình Black--Scholes với tài sản không trả cổ tức ($q=0$), lãi suất và độ biến động không đổi. Trong mô hình này đã có công thức giá chuẩn. Nhờ đó, có thể đo trực tiếp sai số của mô hình học máy và của hai phương pháp số trên cùng hợp đồng.
+
+Ba câu hỏi thực nghiệm được đặt ra:
+\begin{enumerate}
+\item MLP học được hàm giá chính xác đến đâu trên những hợp đồng chưa dùng khi huấn luyện, nhưng vẫn thuộc miền tham số đã chọn?
+\item Với các cấu hình cố định, sai số và thời gian tính của MLP khác CRR, Monte Carlo như thế nào?
+\item Giá do MLP dự đoán có thỏa cận giá, chiều tăng và tính lồi theo giá tài sản hay không?
+\end{enumerate}
+MLP là mô hình chính. Histogram Gradient Boosting (HGB) là mô hình học máy đối chiếu phụ. Phần so sánh số dùng CRR 1.000 bước, Monte Carlo thường và Monte Carlo đối ngẫu với 100.000 giá cuối kỳ cho mỗi hợp đồng.
+
+
+Toàn bộ dữ liệu dùng trong các bảng đánh giá được sinh từ mô hình toán. Đồ án chưa sử dụng báo giá thị trường. Miền trong Bảng~\ref{tab:data-domain} cũng giới hạn phạm vi của kết luận; các ví dụ ngoài miền không được gộp vào kết quả chính.
+
+\section{Các công việc được triển khai}
+Sản phẩm gồm các phần có thể kiểm tra trực tiếp bằng mã nguồn và tệp kết quả:
+\begin{itemize}
+\item Cài đặt công thức Black--Scholes, truy hồi cây CRR, mô phỏng giá cuối kỳ và cách tính sai số chuẩn cho Monte Carlo đối ngẫu.
+\item Tạo dữ liệu mô phỏng, chia tập, chuyển đầu vào thành bốn đặc trưng và chuẩn hóa giá theo $K$.
+\item Thiết lập, huấn luyện và lưu HGB, MLP bằng scikit-learn; lựa chọn mô hình trên tập dữ liệu riêng.
+\item Tính sai số, đo thời gian trên nhóm hợp đồng chung, kiểm tra cận giá và các tính chất theo $S$.
+\item Tổ chức kiểm thử tự động và chương trình chạy một hợp đồng hoặc tệp CSV, có hướng dẫn và dữ liệu mẫu.
+\end{itemize}
+Công thức tài chính và các phương pháp học máy được kế thừa từ tài liệu, không phải kết quả lý thuyết mới của đồ án. SciPy cung cấp hàm phân phối chuẩn và bộ lấy mẫu Latin hypercube; scikit-learn cung cấp bộ tối ưu và các mô hình hồi quy. Phần triển khai của dự án là tổ chức các phép tính, dữ liệu, mô hình và kiểm tra thành một quy trình chạy được. Chương~4 phân biệt rõ các bước này với công việc do thư viện thực hiện.
+
+\section{Sử dụng công cụ hỗ trợ}
+Quá trình xây dựng bản thảo và phát triển mã nguồn có sử dụng AI để hỗ trợ đề xuất cách giải thích, cấu trúc chương trình và rà lỗi. Các số liệu thực nghiệm trong báo cáo gắn với tệp kết quả và cấu hình cụ thể. Việc sử dụng công cụ hỗ trợ không thay cho kiểm tra công thức, chạy chương trình và giải thích các lựa chọn kỹ thuật khi bảo vệ.
+
+Báo cáo không coi việc dùng mô hình có sẵn trong thư viện là tự xây dựng thuật toán tối ưu từ đầu. Các đoạn mã được chọn để thể hiện trực tiếp cách chương trình xử lý bài toán, thay vì liệt kê toàn bộ mã nguồn.

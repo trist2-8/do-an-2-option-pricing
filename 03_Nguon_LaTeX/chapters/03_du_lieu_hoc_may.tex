@@ -1,0 +1,138 @@
+\chapter{Dữ liệu và mô hình học máy}
+\label{sec:data-chapter}
+
+\section{Bộ dữ liệu dùng trong đồ án}
+\label{sec:data-generation}
+Mỗi mẫu gồm bộ tham số $(S,K,T,r,\sigma)$ và giá chuẩn $C_{\mathrm{BS}}$ tương ứng. Dữ liệu được sinh từ mô hình toán. Giá chuẩn cho phép đo trực tiếp chênh lệch giữa giá dự đoán và giá cần xấp xỉ.
+
+Báo cáo dùng miền tham số trong Bảng~\ref{tab:data-domain} cho cả huấn luyện, lựa chọn và kiểm tra. Tài sản không trả cổ tức; $T,\sigma>0$. Các ca $T=0$ hoặc $\sigma=0$ chỉ dùng kiểm thử phần mềm.
+\begin{center}\begin{minipage}{\linewidth}\centering\small
+\captionof{table}{Miền tham số dùng cho dữ liệu học máy.}
+\label{tab:data-domain}
+\begin{tabular}{ll}
+\toprule
+Tham số & Khoảng giá trị\\
+\midrule
+$S/K$ & $[0{,}60;1{,}40]$\\
+$K$ & $[50;150]$\\
+$T$ (năm) & $[7/365;2]$\\
+$r$ & $[0;0{,}08]$\\
+$\sigma$ & $[0{,}08;0{,}60]$\\
+$q$ & $0$\\
+\bottomrule
+\end{tabular}
+\end{minipage}\end{center}
+
+Chương trình dùng Latin hypercube của SciPy để tạo 40.000 điểm \cite{scipy}. Với mỗi tham số, phương pháp này chia khoảng lấy mẫu thành 40.000 phần bằng nhau và lấy một giá trị trong từng phần; các giá trị giữa những tham số được ghép ngẫu nhiên. Sau khi chuyển về các khoảng trong bảng, chương trình thu được tỷ số $S/K$, giá thực hiện $K$, kỳ hạn, lãi suất và độ biến động. Giá hiện tại được khôi phục bằng $S=(S/K)K$. Cuối cùng, hàm Black--Scholes tính giá chuẩn cho từng dòng.
+
+Latin hypercube giúp dữ liệu trải trên từng khoảng mà không cần lập lưới năm chiều. Các điểm có cấu trúc phân tầng, không phải 40.000 phép rút độc lập cùng phân phối; báo cáo không dùng giả thiết đó để lập khoảng tin cậy cho sai số tổng thể.
+
+\section{Chia tập và vai trò của số ngẫu nhiên}
+\label{sec:data-split}
+Chương trình hoán vị chỉ số của 40.000 mẫu, rồi gán 70\% cho tập huấn luyện, 15\% cho tập lựa chọn và phần còn lại cho tập kiểm tra. Mỗi dòng chỉ thuộc một tập; phép chia thực hiện trước huấn luyện.
+\begin{center}\begin{minipage}{\linewidth}\centering\small
+\captionof{table}{Ba tập dữ liệu có nhiệm vụ khác nhau.}
+\label{tab:data-split}
+\begin{tabularx}{\linewidth}{l r Y}
+\toprule
+Tập & Số mẫu & Công việc sử dụng\\
+\midrule
+Huấn luyện & 28.000 & Tính phép chuẩn hóa đầu vào và huấn luyện mô hình.\\
+Lựa chọn & 6.000 & So sánh hai mô hình sau huấn luyện bằng RMSE theo đơn vị tiền.\\
+Kiểm tra & 6.000 & Đánh giá sau bước lựa chọn; không dùng để điều chỉnh tham số mô hình.\\
+\bottomrule
+\end{tabularx}
+\end{minipage}\end{center}
+
+Giá trị khởi tạo số ngẫu nhiên, thường gọi là seed, làm cho một phép sinh ngẫu nhiên có thể lặp lại. Trong cấu hình chính, seed gốc là 42. Bộ sinh Latin hypercube và hai mô hình dùng giá trị này; hoán vị chia tập dùng $42+1=43$; phép chọn nhóm 256 hợp đồng để so sánh thời gian dùng $42+3=45$. Các phép sinh này được khởi tạo riêng theo mục đích sử dụng.
+
+Cố định seed giúp chạy lại cùng cấu hình trong môi trường phần mềm tương thích. Các kết quả chính thuộc một lần huấn luyện với seed gốc 42; chưa đo độ ổn định qua nhiều lần khởi tạo.
+
+\section{Biểu diễn đầu vào và giá trị đích}
+\label{sec:data-features}
+Mục tiêu của học máy là tìm một hàm gần đúng cho quan hệ giữa các tham số hợp đồng và giá quyền chọn. Tính đồng nhất theo $S,K$ đã nêu ở chương trước cho phép dùng giá chuẩn hóa $C/K$. Mỗi dòng được chuyển thành
+\begin{equation}
+ x_i=\left(\log\frac{S_i}{K_i},T_i,r_i,\sigma_i\right),
+ \qquad y_i=\frac{C_{\mathrm{BS},i}}{K_i}.
+ \label{eq:ml-features}
+\end{equation}
+Nếu cùng nhân $S,K$ với một số dương thì $x_i,y_i$ không đổi. Đặc trưng $\log(S/K)$ bằng 0 tại $S=K$, âm khi $S<K$, dương khi $S>K$; nó biểu diễn vị trí của giá tài sản so với giá thực hiện.
+
+Sau khi mô hình trả về $\widehat y_i$, chương trình đổi về đơn vị tiền bằng
+\begin{equation}
+ \widehat C_i=K_i\widehat y_i.
+ \label{eq:ml-reconstruction}
+\end{equation}
+Chẳng hạn, sai lệch $0{,}001$ của $C/K$ tương ứng $0{,}1$ đơn vị tiền khi $K=100$. Vì mỗi hợp đồng có $K$ riêng, báo cáo dùng cả sai số theo đơn vị tiền và theo giá chuẩn hóa.
+
+Trước khi đưa vào MLP, bốn đặc trưng được chuẩn hóa bằng \code{StandardScaler}. Với thành phần thứ $j$, phép biến đổi có dạng
+\begin{equation}
+ z_{ij}=\frac{x_{ij}-\mu_j}{s_j},\quad
+ \mu_j=\frac{1}{n_{\mathrm{train}}}\sum_{i\in\mathrm{train}}x_{ij},\quad
+ s_j^2=\frac{1}{n_{\mathrm{train}}}\sum_{i\in\mathrm{train}}(x_{ij}-\mu_j)^2.
+ \label{eq:ml-standardization}
+\end{equation}
+Các đại lượng $\mu_j,s_j$ chỉ tính từ 28.000 dòng huấn luyện và được dùng lại trên các tập còn lại hoặc hợp đồng mới. Phép biến đổi đưa các đầu vào có thang độ lớn khác nhau về mức tương đương; giá trị đích $C/K$ được giữ nguyên.
+
+\section{Mạng MLP được sử dụng}
+\label{sec:data-mlp}
+MLP là mạng nơ-ron truyền thẳng nhiều lớp. Đồ án dùng hai lớp ẩn, mỗi lớp 64 nơ-ron; lớp đầu vào có bốn thành phần và lớp đầu ra có một giá trị. Nếu $z$ là đầu vào đã chuẩn hóa thì phép tính của mạng có thể viết
+\begin{equation}
+ \begin{aligned}
+ a^{(1)}&=\tanh(W_1z+b_1),\\
+ a^{(2)}&=\tanh(W_2a^{(1)}+b_2),\\
+ \widehat y&=W_3a^{(2)}+b_3.
+ \end{aligned}
+ \label{eq:ml-forward}
+\end{equation}
+Hàm tanh áp dụng theo từng thành phần của hai lớp ẩn; lớp cuối tuyến tính. Các $W_\ell,b_\ell$ được điều chỉnh khi huấn luyện. Đầu ra không bị ràng buộc bởi cận giá nên có thể âm hoặc vi phạm các điều kiện tài chính.
+
+Hướng xấp xỉ hàm giá bằng mạng học có cơ sở từ nghiên cứu \cite{hutchinson}. Đồ án dùng \code{MLPRegressor} của scikit-learn \cite{sklearn}; thư viện thực hiện lan truyền ngược và Adam. Mã dự án xác định dữ liệu, cấu hình và quy trình đánh giá.
+
+Với bài toán một đầu ra và không dùng trọng số mẫu, hàm mất mát mà bộ giải xử lý trên một lô $B$ có dạng bình phương sai số kèm phạt $L_2$:
+\begin{equation}
+ L_B=\frac{1}{2|B|}\sum_{i\in B}(\widehat y_i-y_i)^2
+      +\frac{\alpha}{2|B|}\sum_{\ell=1}^3\|W_\ell\|_F^2.
+ \label{eq:ml-loss}
+\end{equation}
+Ở đây $\|W\|_F^2$ là tổng bình phương các phần tử. Số hạng đầu đo sai lệch giá chuẩn hóa; số hạng sau hạn chế độ lớn trọng số, không phạt $b_\ell$. Cấu hình dùng $\alpha=10^{-5}$. scikit-learn chia số hạng phạt theo số mẫu đang dùng khi tính mất mát.
+
+Adam cập nhật trọng số theo lô nhỏ tối đa 256 mẫu. Một lượt huấn luyện đi qua toàn bộ phần dữ liệu dùng để cập nhật trọng số; \code{max\_iter=600} giới hạn số lượt, không phải số lô.
+\begin{center}\begin{minipage}{\linewidth}\centering\small
+\captionof{table}{Cấu hình chính của MLP trong lần chạy báo cáo.}
+\label{tab:data-mlp-parameters}
+\begin{tabular}{ll}
+\toprule
+Tham số & Giá trị\\
+\midrule
+Lớp ẩn; kích hoạt & $(64,64)$; tanh\\
+Bộ tối ưu; tốc độ học ban đầu & Adam; $0{,}003$\\
+Kích thước lô; hệ số phạt $L_2$ & 256; $10^{-5}$\\
+Giới hạn số lượt & 600\\
+Tỷ lệ giữ lại để dừng sớm & $0{,}15$\\
+Ngưỡng cải thiện; số lượt chờ & $10^{-7}$; 20\\
+Giá trị khởi tạo ngẫu nhiên & 42\\
+Số lượt đã thực hiện & 190\\
+\bottomrule
+\end{tabular}
+\end{minipage}\end{center}
+
+\section{Dừng sớm, mô hình phụ và lựa chọn}
+\label{sec:data-selection}
+MLP dành 15\% của 28.000 dòng huấn luyện làm phần theo dõi dừng sớm. Do đó có 23.800 dòng dùng để cập nhật trọng số và 4.200 dòng dùng theo dõi tiến trình học. MLP dừng khi điểm đánh giá nội bộ không cải thiện đủ ngưỡng trong số lượt chờ đã đặt. Với scikit-learn, điểm nội bộ này là $R^2$, không phải RMSE theo đơn vị tiền. Mạng đã thực hiện 190 lượt; con số này không có nghĩa trọng số cuối cùng là trọng số tốt nhất tại đúng lượt 190, vì thư viện khôi phục bộ trọng số có điểm nội bộ tốt nhất.
+
+Trên phần dữ liệu nội bộ, điểm dừng sớm được tính bởi
+\begin{equation}
+ R^2=1-\frac{\sum_i(y_i-\widehat y_i)^2}{\sum_i(y_i-\overline y)^2},
+ \qquad \overline y=\frac1{n_{\mathrm{noi\ bo}}}\sum_i y_i,
+ \label{eq:ml-r2}
+\end{equation}
+với $y_i=C_{\mathrm{BS},i}/K_i$ và các tổng chạy trên phần nội bộ này. Điểm càng gần 1 thì sai số bình phương càng nhỏ so với việc luôn dự đoán trung bình $\overline y$. Đây là tiêu chí dừng học; việc chọn giữa MLP và HGB sau đó dùng RMSE theo đơn vị tiền trên tập lựa chọn riêng.
+
+Phép chuẩn hóa nằm trước MLP trong một \code{Pipeline}. Vì vậy, \code{StandardScaler} được khớp trên toàn bộ 28.000 dòng rồi MLP mới tách phần dừng sớm. Phần 4.200 dòng nội bộ có tham gia vào thống kê chuẩn hóa, dù không tham gia cập nhật trọng số. Nó được xem là công cụ của quá trình huấn luyện; hai tập lựa chọn và kiểm tra bên ngoài vẫn không tham gia tính phép chuẩn hóa.
+
+HGB là mô hình đối chiếu phụ, kết hợp nhiều cây hồi quy bằng cách bổ sung cây nhằm giảm phần sai số còn lại. Cấu hình dùng tối đa 500 vòng, tốc độ học $0{,}08$, tối đa 31 lá mỗi cây, tối thiểu 15 mẫu mỗi lá và phạt $L_2=10^{-4}$. Mô hình cũng giữ 15\% dữ liệu nội bộ để dừng sớm, với ngưỡng $10^{-8}$ và 20 vòng chờ; tiêu chí nội bộ của HGB theo hàm mất mát. Chương trình không đặt ràng buộc đơn điệu cho mô hình này.
+
+Sau khi huấn luyện, cả hai mô hình dự đoán trên 6.000 hợp đồng của tập lựa chọn. Chương trình nhân đầu ra với $K_i$ rồi tính RMSE theo đơn vị tiền. MLP đạt $0{,}194428$, thấp hơn HGB ($0{,}366685$), nên MLP được chọn làm mô hình chính. Thời gian huấn luyện trong lần chạy tương ứng khoảng 20,60 giây và 1,85 giây. Đây là hai cấu hình cố định, chưa qua tìm kiếm rộng hoặc lặp nhiều khởi tạo.
+
+Hai mô hình được lưu cùng cấu hình và phiên bản thư viện. Hợp đồng mới được chuyển thành bốn đặc trưng, chuẩn hóa đối với MLP, dự đoán $C/K$ rồi nhân với $K$. Black--Scholes chỉ được tính riêng để đối chiếu sai số.
